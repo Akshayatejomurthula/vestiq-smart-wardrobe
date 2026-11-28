@@ -112,28 +112,6 @@ Add screenshots of the following modules to showcase the application:
 - Voice-based fashion assistance.
 - More advanced personalized fashion recommendations.
 
-## 👩‍💻 Project Team
-
-| S.No. | Name | Roll Number |
-|---|---|---|
-| 1 | TEJOMURTHULA AKSHAYA | 324103210217 |
-| 2 | TANGUTURI MANASA | 324103210216 |
-| 3 | TUMMURI VASAVI | 324103210222 |
-| 4 | PASALA KUSUMA | 324103210251 |
-
-**Under the Guidance of:**  
-Mrs. D. SARVANI  
-Assistant Professor
-
-**Department of Computer Science and Engineering**  
-Gayatri Vidya Parishad College of Engineering for Women
-
----
-
-## 📄 License
-
-This project is developed as an academic project. Add a license if you intend to distribute or reuse the source code under specific terms.
-
 ---
 
 ### Developed with ❤️ by Team VESTIQ
