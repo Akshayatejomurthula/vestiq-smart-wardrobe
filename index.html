@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESTIQ — Smart Wardrobe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard" aria-label="VESTIQ home"><img class="brand-logo" src="/public/vestiq-logo.png" alt="VESTIQ Smart Wardrobe Manager logo" /><span>VESTIQ</span></a>
+    <nav>
+      <a class="nav-item active" href="#dashboard"><span>◫</span> Overview</a>
+      <a class="nav-item" href="#wardrobe"><span>♧</span> My Wardrobe</a>
+      <a class="nav-item" href="#planner"><span>□</span> Outfit Planner</a>
+      <a class="nav-item" href="#diary"><span>◷</span> Outfit Diary</a>
+      <a class="nav-item" href="#colour"><span>◉</span> Colour Match</a>
+      <a class="nav-item" href="#assistant"><span>✦</span> AI Stylist</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="pro-card"><span>✦</span><div><b>VESTIQ Plus</b><small>Unlock more looks</small></div></div>
+      <div class="profile"><div class="avatar">AK</div><div><b>Akshay Kumar</b><small>Style explorer</small></div><button class="profile-menu-button" id="profileMenuButton" aria-label="Open profile menu">⋮</button><div class="profile-menu" id="profileMenu"><button id="accountMenu">My account</button><button id="helpMenu">Help &amp; support</button><hr><button class="logout-button" id="logoutMenu">Log out</button></div></div>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div><p class="eyebrow">Tuesday, September 16</p><h1>Good morning, Akshay <span>✦</span></h1><p class="subhead">Let's make getting dressed the easiest part of your day.</p></div>
+      <div class="header-actions"><button class="auth-link" id="openLogin">Log in</button><button class="auth-link auth-signup" id="openSignup">Sign up</button><button class="icon-btn">⌕</button><button class="primary-btn" id="addItem">+ Add clothing</button></div>
+    </header>
+
+    <section class="today-card" id="dashboard">
+      <div class="today-copy"><p class="section-kicker">TODAY'S LOOK <span>•</span> CASUAL OFFICE</p><h2>Easy polish, all day long.</h2><p>A clean, confident combination picked for a warm day and your 10:00 AM team meeting.</p><div class="look-items"><span>White Oxford</span><i>+</i><span>Olive Chinos</span><i>+</i><span>Brown Loafers</span></div><div class="today-buttons"><button class="dark-btn" data-toast="Today's look marked as worn">Wear this look <span>→</span></button><button class="text-btn" data-toast="A new outfit is on its way">↻ Refresh</button></div></div>
+      <div class="outfit-visual"><div class="sun"></div><div class="hanger">⌇</div><div class="shirt garment"></div><div class="pants garment"></div><div class="shoe shoe-one"></div><div class="shoe shoe-two"></div><span class="match-pill">98% match</span></div>
+    </section>
+
+    <section class="stats-grid">
+      <article><span class="stat-icon peach">♧</span><div><p>Total pieces</p><strong id="totalCount">28</strong><small>+3 this month</small></div></article>
+      <article><span class="stat-icon lavender">◷</span><div><p>Outfits planned</p><strong>18</strong><small>for September</small></div></article>
+      <article><span class="stat-icon mint">↻</span><div><p>Wardrobe rotation</p><strong>76%</strong><small>Great variety!</small></div></article>
+      <article><span class="stat-icon yellow">✦</span><div><p>Unworn gems</p><strong>4</strong><small>Time to style them</small></div></article>
+    </section>
+
+    <section class="panel outfit-diary-panel page-hidden" id="diary">
+      <div class="panel-heading">
+        <div><p class="section-kicker">OUTFIT DIARY</p><h2>What you wore &amp; what to wear</h2></div>
+        <span class="ai-chip">✦ Smart rotation</span>
+      </div>
+      <div class="diary-layout">
+        <div class="diary-history">
+          <div class="diary-toolbar"><div><b>Wear history</b><small>See the outfit you actually wore on each day.</small></div><button class="secondary-btn" id="diaryToday">Today</button></div>
+          <div class="diary-calendar" id="diaryCalendar"></div>
+          <div class="wear-history-list" id="wearHistoryList"></div>
+        </div>
+        <div class="wear-recommendation">
+          <div class="recommendation-head"><div><p class="section-kicker">SELECTED DAY</p><h3 id="selectedDiaryDate">Today</h3></div><span class="match-pill static-pill" id="diaryStatus">READY</span></div>
+          <div class="recommendation-card" id="recommendationCard">
+            <div class="recommendation-copy"><span class="recommendation-label">WHAT TO WEAR</span><h3 id="diaryLookTitle">Your next look</h3><p id="diaryLookReason">Pick a date to see your planned outfit or generate a fresh look from your wardrobe.</p></div>
+            <div class="recommendation-items" id="diaryOutfitItems"></div>
+          </div>
+          <div class="diary-actions"><button class="dark-btn" id="markWorn">✓ Mark as worn</button><button class="text-btn" id="refreshDiaryLook">↻ Update outfit</button></div>
+          <p class="diary-note" id="diaryNote">Updating the outfit keeps your wardrobe rotation fresh and avoids repeating recently worn pieces.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel wardrobe-panel" id="wardrobe"><div class="panel-heading"><div><p class="section-kicker">YOUR WARDROBE</p><h2>Recently added</h2></div><button class="view-all" data-toast="Showing all 28 wardrobe pieces">View all →</button></div><div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Tops">Tops</button><button class="filter" data-filter="Bottoms">Bottoms</button><button class="filter" data-filter="Outerwear">Outerwear</button></div><div class="clothing-grid" id="clothingGrid"></div></section>
+      <section class="panel planner-panel" id="planner"><div class="panel-heading"><div><p class="section-kicker" id="calendarMonthLabel">SEPTEMBER 2026</p><h2>Your style calendar</h2></div><div class="calendar-controls"><button class="icon-btn small" id="previousMonth" aria-label="Previous month">←</button><button class="icon-btn small" id="nextMonth" aria-label="Next month">→</button><button class="primary-btn compact" id="addOccasion">+ Add occasion</button></div></div><div class="calendar" id="calendar"></div><div class="next-event" id="nextEvent"><div class="event-date"><b>19</b><span>SEP</span></div><div><p>Friend's birthday dinner</p><small>Saturday · 7:30 PM</small></div><button data-toast="Birthday look refreshed">↻</button></div></section>
+    </div>
+
+    <div class="bottom-grid">
+      <section class="panel colour-panel" id="colour"><div class="panel-heading"><div><p class="section-kicker">AI COLOUR ANALYSIS</p><h2>Find your perfect match</h2></div><span class="ai-chip">✦ AI powered</span></div><p class="panel-description">Upload a garment and discover colors that make it shine.</p><div class="colour-content"><label class="upload-box" for="upload"><input id="upload" type="file" accept="image/*" hidden><span>↑</span><b>Drop an image here</b><small>or browse your photos</small></label><div class="palette"><p>TRY A COLOUR</p><div><button class="swatch black" data-color="Black"></button><button class="swatch rust" data-color="Rust"></button><button class="swatch blue" data-color="Blue"></button><button class="swatch green" data-color="Sage"></button><button class="swatch cream" data-color="Cream"></button></div><p id="colourHint">Select a colour to find matching pieces.</p></div></div></section>
+      <section class="panel assistant-panel" id="assistant"><div class="panel-heading"><div><p class="section-kicker">YOUR PERSONAL STYLIST</p><h2>What are we dressing for?</h2></div><div class="stylist-orb">✦</div></div><div class="suggestions"><button class="prompt">What should I wear for an interview?</button><button class="prompt">Style my black jeans</button><button class="prompt">Weekend brunch outfit</button></div><div class="chat-input"><input id="chatInput" placeholder="Ask anything about your wardrobe…"/><button id="sendChat">↑</button></div><p class="chat-reply" id="chatReply">I know your wardrobe — ask me for a look and I’ll make it personal.</p></section>
+    </div>
+  </main>
+  <div class="modal-backdrop" id="modal"><form class="modal"><button type="button" class="close" id="closeModal">×</button><p class="section-kicker">NEW WARDROBE PIECE</p><h2>Add something you love</h2><label>Name<input id="itemName" required placeholder="e.g. Navy linen shirt"></label><label>Category<select id="itemCategory"><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Shoes</option></select></label><label>Colour<input id="itemColour" required placeholder="e.g. Navy"></label><button class="primary-btn" type="submit">Save to wardrobe</button></form></div>
+  <div class="modal-backdrop" id="deleteModal"><div class="modal confirm-modal"><p class="section-kicker">REMOVE WARDROBE PIECE</p><h2>Delete this item?</h2><p class="confirm-copy">This will permanently remove it from your wardrobe and cannot be undone.</p><div class="confirm-actions"><button class="secondary-btn" id="cancelDelete">Keep it</button><button class="danger-btn" id="confirmDelete">Delete item</button></div></div></div>
+  <div class="modal-backdrop" id="authModal"><form class="modal auth-modal" id="authForm"><button type="button" class="close" id="closeAuth">×</button><p class="section-kicker">YOUR VESTIQ ACCOUNT</p><h2 id="authTitle">Welcome back</h2><div class="auth-tabs"><button type="button" class="auth-tab active" data-mode="login">Log in</button><button type="button" class="auth-tab" data-mode="signup">Sign up</button></div><label id="nameField">Full name<input id="authName" placeholder="Your name" autocomplete="name"></label><label>Email<input id="authEmail" type="email" required placeholder="you@example.com" autocomplete="email"></label><label>Password<input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" autocomplete="current-password"></label><p class="auth-error" id="authError"></p><button class="primary-btn" id="authSubmit" type="submit">Log in to VESTIQ</button></form></div>
+  <div class="modal-backdrop" id="occasionModal"><form class="modal" id="occasionForm"><button type="button" class="close" id="closeOccasion">×</button><p class="section-kicker">OUTFIT PLANNER</p><h2>Add a special occasion</h2><label>Occasion name<input id="occasionTitle" required placeholder="e.g. Interview or birthday dinner"></label><label>Date<input id="occasionDate" required type="date"></label><label>Type<select id="occasionType"><option>Event</option><option>Interview</option><option>Birthday</option><option>Wedding</option><option>Meeting</option><option>Festival</option><option>Vacation</option></select></label><label>Notes<input id="occasionNotes" placeholder="Optional dress code or details"></label><button class="primary-btn" type="submit">Save occasion</button></form></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
