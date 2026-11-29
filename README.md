@@ -1,117 +1,31 @@
-# 👗 VESTIQ – Smart Wardrobe Manager
+# VESTIQ — Smart Wardrobe Manager
 
-### Smart Wardrobe. Smarter You.
+Submission-ready full-stack local web app for managing a wardrobe, generating outfit plans, tracking wear history, analysing colours, and asking a personal style assistant. It uses the VESTIQ name and supplied logo at `public/vestiq-logo.png`.
 
-VESTIQ is a Smart Wardrobe Management System designed to help users organize their clothing collections, manage outfits, and plan what to wear for different occasions.
+## Requirements
 
-It aims to make everyday outfit selection easier through digital wardrobe management and AI-powered fashion assistance.
+- Node.js 22 or newer (required because the application uses Node's built-in SQLite support)
 
----
+## Run the application
 
-## 📌 Project Overview
+1. Extract `VESTIQ-fullstack.zip`.
+2. Open the extracted folder in PowerShell or Command Prompt.
+3. Run `node server.js`.
+4. Visit `http://127.0.0.1:4173` in a browser.
 
-Choosing an outfit every day can be time-consuming, especially when managing a large clothing collection.
+The application automatically creates `vestiq.db`, an SQLite database, and adds sample wardrobe data on the first run. No `npm install` or Internet connection is needed.
 
-VESTIQ provides a digital platform where users can organize their wardrobe, explore outfit combinations, plan monthly outfits, and manage their clothing usage.
+If port 4173 is unavailable, run `set PORT=4174 && node server.js` in Command Prompt, or `$env:PORT=4174; node server.js` in PowerShell, then use `http://127.0.0.1:4174`.
 
-## 🎯 Objectives
+## Backend features
 
-- Digitize and organize personal wardrobes.
-- Reduce the time spent choosing outfits.
-- Help users plan outfits for different occasions.
-- Avoid unnecessary repetition of outfit combinations.
-- Provide intelligent fashion and colour-matching assistance.
+- REST API for clothing: create, view, update, delete, and mark worn
+- SQLite-backed sign-up and log-in with salted password hashes
+- SQLite persistence for clothing, wear counts, occasions, outfit plans, and chat history
+- Dashboard analytics endpoint
+- Dynamic outfit generation that favours least-worn items
+- Fashion assistant endpoint that responds based on the wardrobe
 
-## ✨ Key Features
+## API routes
 
-- **Digital Wardrobe Management:** Add, view, update and remove clothing items.
-- **Clothing Categorization:** Organize clothes based on categories, colours, fabrics, seasons and occasions.
-- **Monthly Outfit Planner:** Plan outfits using a monthly calendar.
-- **Occasion Management:** Consider special occasions while planning outfits.
-- **AI Fashion Assistant:** Get fashion-related assistance and outfit suggestions.
-- **Colour Analysis:** Explore colour combinations and matching suggestions.
-- **Wear History:** Keep track of previously worn outfits.
-- **Outfit Management:** Modify, replace and manage planned outfit combinations.
-
-## 🛠️ Technology Stack
-
-The project uses web development technologies for its frontend, backend and data management.
-
-- Frontend: HTML, CSS, JavaScript
-- Backend: Node.js
-- Database: SQLite
-- Development Tools: Visual Studio Code, Git and GitHub
-
-*Note: Confirm the exact dependencies and versions from the project configuration before publishing.*
-
-## 📂 Project Structure
-
-```text
-VESTIQ/
-│
-├── public/
-│   └── vestiq-logo.png
-│
-├── app.js
-├── server.js
-├── index.html
-├── styles.css
-├── .gitignore
-└── README.md
-```
-
-## ⚙️ Installation and Execution
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Akshayatejomurthula/vestiq-smart-wardrobe.git
-```
-
-### 2. Navigate to the project folder
-
-```bash
-cd vestiq-smart-wardrobe
-```
-
-### 3. Install dependencies
-
-Install the dependencies specified in the project's package configuration.
-
-```bash
-npm install
-```
-
-### 4. Start the application
-
-Use the start command configured in the project's package scripts.
-
-```bash
-npm start
-```
-
-*The exact installation and startup commands should be adjusted to match the current project configuration.*
-
-## 📸 Application Screenshots
-
-Add screenshots of the following modules to showcase the application:
-
-- Login and Registration
-- Dashboard
-- Digital Wardrobe
-- Monthly Outfit Planner
-- AI Fashion Assistant
-- Colour Analysis
-- Wear History
-
-## 🚀 Future Enhancements
-
-- Weather-based outfit recommendations.
-- Virtual try-on using Augmented Reality.
-- Mobile application integration.
-- Voice-based fashion assistance.
-- More advanced personalized fashion recommendations.
-
----
-
-### Developed with ❤️ by Team VESTIQ
+`GET /api/health`, `POST /api/auth/signup`, `POST /api/auth/login`, `GET|POST /api/clothing`, `PATCH|DELETE /api/clothing/:id`, `POST /api/clothing/:id/wear`, `GET|POST /api/occasions`, `DELETE /api/occasions/:id`, `GET /api/plans`, `POST /api/plans/generate`, and `POST /api/chat`.

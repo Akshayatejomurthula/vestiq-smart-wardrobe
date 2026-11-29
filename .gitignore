@@ -1,8 +1,5 @@
 node_modules/
-**/node_modules/
-.env
-**/.env
-dist/
-build/
-coverage/
 vestiq.db
+.env
+.DS_Store
+*.db
